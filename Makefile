@@ -1,3 +1,5 @@
+BOOST_JOBS ?= $(shell nproc)
+
 all: install_boost install_borland
 
 boost_1_79_0.tar.bz2:
@@ -9,7 +11,7 @@ install_boost: boost_1_79_0.tar.bz2
 	# install our boost
 	tar xf boost_1_79_0.tar.bz2 && cd boost_1_79_0 \
                               && ./bootstrap.sh --prefix=/usr/local \
-                              && ./b2 && ./b2 install -sZSTD_INCLUDE="/usr/include" -sZSTD_LIBPATH="/usr/lib/x86_64-linux-gnu" --with-system --with-iostreams --with-serialization --with-filesystem
+                              && ./b2 -j$(BOOST_JOBS) install -sZSTD_INCLUDE="/usr/include" -sZSTD_LIBPATH="/usr/lib/x86_64-linux-gnu" --with-system --with-iostreams --with-serialization --with-filesystem --with-atomic
 	# rm temp files
 	rm -rf boost_1_79_0
 	rm boost_1_79_0.tar.bz2
